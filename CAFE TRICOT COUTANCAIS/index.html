@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Café Tricot Coutançais</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="banner">
+    <img src="IMAGES/coutances21.png" alt="cafe tricot coutancais">
+    <h1>Café Tricot Coutançais</h1>
+    <h2>A l'ombre de la cathédrale</h2>
+</div>
+
+<div class="container">
+    <div class="accueil">
+        <div class="presentation">
+            <p class="texte-accueil">
+                Vous entrez dans le monde des tricoteuses et des crocheteuses...<br>
+                Un monde ouvert où tout le monde est bienvenu.<br>
+                Ici on tricote, on crochète.<br>
+                Et on papote, on s'aide, on se donne des conseils,<br>
+                On tricote, on crochète.<br>
+                Et surtout on rit, on s'amuse...<br>
+                Alors n'hésitez pas à venir...
+            </p>
+            <p class="invitation">👇...Poussez la porte du Café Tricot👇</p>
+            <div class="carte-lieu">
+                <a href="lieu.html"><img src="IMAGES/club.png" alt="Lieu de rencontre"></a>
+            </div>
+        </div>
+
+     <div class="documents">
+    <h3>Espace adhérentes</h3>
+    <select onchange="location = this.value;">
+        <option value="#">Choisir un document</option>
+        <option value="documents/statuts.pdf">STATUTS</option>
+        <option value="documents/charte.pdf">CHARTE</option>
+    </select>
+</div>
+
+<a href="Calendrier.html" class="btn-calendrier">
+    📅 Calendrier
+</a>
+
+<a href="Visite.html" class="btn-visite">
+  VISITEURS
+  <div id="compteur">0</div>
+</a>
+
+<script>
+let count = localStorage.getItem("visites");
+
+if (count === null) {
+  count = 0;
+}
+
+count = Number(count) + 1;
+localStorage.setItem("visites", count);
+
+document.getElementById("compteur").innerText = count;
+</script>
+
+
+
+        <div class="categories">
+            <a href="presentation.html"><i class="fa-solid fa-user-group"></i> Qui sommes-nous ?</a>
+            <a href="actualite.html"><i class="fa-solid fa-calendar-days"></i> Actualité</a>
+            <a href="projet.html"><i class="fa-solid fa-lightbulb"></i> Projets</a>
+            <a href="nous-rejoindre.html"><i class="fa-solid fa-handshake"></i> Nous rejoindre</a>
+        </div>
+    </div>
+</div>
+
+
+
+<a href="mailto:odile.oh@gmail.com:?subject=Infos%20Tricot" id="admin-link" style="display:none;"></a>
+
+
+<div class="admin-bricole">
+    Mentions : Café Tricot Coutançais | Responsable : O. HERFORT | 
+    Hébergeur : Netlify | Photos © Café Tricot Coutançais
+</div>
+
+
+<script>
+    function pelote(){
+        const p=document.createElement("div");
+        p.innerHTML="🧶";
+        p.style.position="fixed";
+        p.style.left=Math.random()*100+"vw";
+        p.style.top="-20px";
+        p.style.fontSize="26px";
+        p.style.animation="tombe 7s linear";
+        p.style.zIndex="1000";
+        document.body.appendChild(p);
+        setTimeout(()=>{p.remove();},7000);
+    }
+    setInterval(pelote,1000);
+</script>
+
+</body>
+</html>

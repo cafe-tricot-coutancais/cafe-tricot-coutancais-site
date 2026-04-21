@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Tricot Coutançais</title>
+    <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="page">
+        <h1>Projets</h1>
+        <div class="presentation">
+            <div class="photo-presentation">
+                <img src="IMAGES/image3.jpg" alt="Café tricot coutançais" class="photo-gauche">
+                <div class="legendphoto">
+                    Bonnets et chaussons réalisés par les adhérentes pour le Sénégal
+                </div>
+            </div>
+
+            <div class="texte">
+                Notre projet actuel s’inscrit dans l’élan solidaire du Téléthon.<br>
+                À partir du début du mois de mai, les membres du Café Tricot Coutançais commenceront à confectionner au tricot de petits ouvrages pour les tout-petits : bonnets et chaussons pour bébés.<br>
+                Ces créations seront réalisées tout au long de l’année lors de nos rencontres. Après le défi du Téléthon 2026, elles seront envoyées au Sénégal afin d’être distribuées à des bébés et à leurs familles.<br>
+                Ce projet nous permet de mettre notre passion du tricot au service d’une action solidaire, tout en partageant un moment convivial et créatif.
+            </div>
+        </div>
+    </div>
+
+    <form name="contact" method="POST" data-netlify="true" action="/succes.html" 
+          style="background-color: #1a302a; border: 2px solid #d4b24a; padding: 15px; max-width: 250px; border-radius: 15px; margin-left: 50px; margin-top: -100px; font-family: sans-serif; box-sizing: border-box;">
+        
+        <label style="color: #d4b24a; font-size: 13px; font-weight: bold; display: block; margin-bottom: 3px;">Nom ou Pseudo :</label>
+        <input type="text" name="nom" required style="width: 100%; border: 1px solid #d4b24a; border-radius: 6px; padding: 5px; margin-bottom: 8px; box-sizing: border-box; font-size: 12px;">
+
+        <label style="color: #d4b24a; font-size: 13px; font-weight: bold; display: block; margin-bottom: 3px;">Concerne le projet :</label>
+        <select name="sujet" style="width: 100%; border: 1px solid #d4b24a; border-radius: 6px; padding: 5px; margin-bottom: 8px; box-sizing: border-box; font-size: 12px;">
+            <option value="General">Question générale</option>
+            <option value="Projet A">Projet Tricot</option>
+        </select>
+
+        <label style="color: #d4b24a; font-size: 13px; font-weight: bold; display: block; margin-bottom: 3px;">Votre message :</label>
+        <textarea name="message" rows="2" required style="width: 100%; border: 1px solid #d4b24a; border-radius: 6px; padding: 5px; margin-bottom: 12px; box-sizing: border-box; font-size: 12px; display: block;"></textarea>
+
+        <button type="submit" style="background-color: #d4b24a; color: #1a302a; border: none; padding: 10px; border-radius: 10px; width: 100%; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 11px; box-sizing: border-box; display: block;">
+            Envoyer à l'association
+        </button>
+    </form>
+
+    <nav class="menu-bas">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Accueil</a>
+        <a href="presentation.html"><i class="fa-solid fa-user-group"></i> Qui sommes-nous ?</a>
+        <a href="actualite.html"><i class="fa-solid fa-newspaper"></i> Actualité</a>
+        <a href="projet.html"><i class="fa-solid fa-seedling"></i> Projets</a>
+        <a href="nous-rejoindre.html"><i class="fa-solid fa-handshake"></i> Nous rejoindre</a>
+    </nav>
+
+</body>
+<script>
+  // On crée la jolie boîte en secret
+  const style = document.createElement('style');
+  style.innerHTML = `
+    #maFenetrePerso {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #1a302a;
+      border: 3px solid #d4b24a;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      z-index: 1000;
+      color: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      min-width: 280px;
+    }
+    #maFenetrePerso h2 { color: #d4b24a; margin-top: 0; font-family: sans-serif; }
+    #maFenetrePerso button {
+      background-color: #d4b24a;
+      color: #1a302a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // On ajoute la boîte dans la page
+  const div = document.createElement('div');
+  div.id = 'maFenetrePerso';
+  div.innerHTML = `
+    <h2>Message reçu !</h2>
+    <p>Votre mot est bien dans notre panier à laine. 🧶</p>
+    <button onclick="window.location.reload()">Continuer</button>
+  `;
+  document.body.appendChild(div);
+
+  // L'action du formulaire
+  const monFormulaire = document.querySelector("form");
+  monFormulaire.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const formData = new FormData(monFormulaire);
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString(),
+    })
+    .then(() => {
+      document.getElementById('maFenetrePerso').style.display = 'block';
+    })
+    .catch((error) => alert("Erreur : " + error));
+  });
+</script></html>

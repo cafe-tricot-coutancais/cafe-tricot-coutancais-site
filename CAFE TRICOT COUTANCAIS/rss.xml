@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+
+<title>Café Tricot Coutançais</title>
+<link>https://cafe-tricot-coutancais.netlify.app</link>
+<description>Nouveautés du site</description>
+
+<item>
+<title>Bienvenue sur le site</title>
+<link>https://cafe-tricot-coutancais.netlify.app</link>
+<description>Première actualité du site</description>
+</item>
+
+<item>
+<title>Nouvelle date tricot</title>
+<link>https://cafe-tricot-coutancais.netlify.app/calendrier</link>
+<description>Ajout d'une nouvelle rencontre tricot</description>
+</item>
+
+</channel>
+</rss>

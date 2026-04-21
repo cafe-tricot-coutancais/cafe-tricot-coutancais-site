@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Tricot Coutançais</title>
+    <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --vert-asso: #1a302a; 
+            --dore-asso: #d4b24a;
+            --gris-doux: #f2f2f2;
+        }
+
+        .calendrier-container {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 850px; /* Encore un peu plus étroit */
+            margin: 5px auto;
+            border: 2px solid var(--dore-asso); 
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--vert-asso);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th {
+            padding: 8px 5px;
+            color: var(--dore-asso);
+            background-color: var(--vert-asso);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--dore-asso);
+        }
+
+        td {
+            padding: 6px; /* Espace réduit entre les colonnes */
+            vertical-align: top;
+        }
+
+        .item-mois {
+            background: var(--gris-doux); 
+            margin-bottom: 6px;
+            padding: 8px 5px;
+            border-radius: 5px;
+            text-align: center;
+            /* HAUTEUR FIXE RÉDUITE ET ALIGNEMENT HAUT */
+            min-height: 65px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Aligne le contenu en haut */
+        }
+
+        .nom-mois {
+            display: block;
+            font-weight: bold;
+            color: var(--dore-asso);
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .dates-container span {
+            display: block; 
+            color: var(--vert-asso);
+            font-weight: bold;
+            font-size: 0.95rem;
+            line-height: 1.1;
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+    <h1>Calendrier des Cafés Tricot</h1>
+
+    <div class="calendrier-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>🍂 Automne</th>
+                    <th>❄️ Hiver</th>
+                    <th>🌸 Printemps</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="item-mois"><span class="nom-mois">Septembre</span><div class="dates-container"><span>26</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Octobre</span><div class="dates-container"><span>18</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Novembre</span><div class="dates-container"><span>15</span></div></div>
+                    </td>
+                    <td>
+                        <div class="item-mois"><span class="nom-mois">Décembre</span><div class="dates-container"><span>20</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Janvier</span><div class="dates-container"><span>31</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Février</span><div class="dates-container"><span>14</span></div></div>
+                    </td>
+                    <td>
+                        <div class="item-mois"><span class="nom-mois">Mars</span><div class="dates-container"><span>7</span><span>14</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Avril</span><div class="dates-container"><span>11</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Mai</span><div class="dates-container"><span>2</span><span>23</span></div></div>
+                        <div class="item-mois"><span class="nom-mois">Juin</span><div class="dates-container"><span>27</span></div></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<nav class="menu-bas">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Accueil</a>
+    <a href="presentation.html"><i class="fa-solid fa-user-group"></i> Qui sommes-nous ?</a>
+    <a href="actualite.html"><i class="fa-solid fa-newspaper"></i> Actualité</a>
+    <a href="projet.html"><i class="fa-solid fa-seedling"></i> Projets</a>
+    <a href="nous-rejoindre.html"><i class="fa-solid fa-handshake"></i> Nous rejoindre</a>
+</nav>
+</body>
+</html>

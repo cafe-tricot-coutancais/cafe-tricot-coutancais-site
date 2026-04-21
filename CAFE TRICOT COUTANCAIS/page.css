@@ -1,0 +1,187 @@
+/* --- 1. BASE ET FOND --- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #1f3a2d;
+}
+
+.page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px;
+}
+
+/* --- 2. TITRES ET TEXTES --- */
+h1 {
+    font-family: Riesling; /* Remplacement si la police démo ne charge pas */
+    font-size: 40px;
+    color: #d4b24a;
+    margin: 0;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+.presentation {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.texte {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 18px;
+    color: #d4b24a;
+    line-height: 1.6;
+    text-align: justify;
+    max-width: 650px;
+    white-space: pre-line;
+    margin-top: -20px;
+}
+
+/* --- 3. PHOTOS --- */
+.photo-gauche {
+    width: 300px;
+    height: auto;
+    border: 2px solid #d4b24a;
+    border-radius: 5px;
+}
+
+.photo-presentation {
+    width: 300px;
+}
+
+.legendphoto {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 15px;
+    color: #d4b24a;
+    margin-top: 8px;
+}
+
+.menu-bas {
+    text-align: center !important;
+    margin-top: 60px !important;
+    width: 100% !important;
+    display: block !important;
+    clear: both !important; /* Pour s'assurer qu'il ne reste pas coincé à côté du formulaire */
+}
+.menu-bas a {
+    color: #d4b24a;
+font-family:"Comic Sans MS";
+    font-size:20px;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+/* --- 6. MOBILE --- */
+@media screen and (max-width: 768px) {
+    .presentation { flex-direction: column; align-items: center; }
+    .photo-gauche { width: 90%; }
+    .texte { text-align: left; }
+}
+
+#calendar-container,
+#calendar-container table,
+#calendar-container tr,
+#calendar-container td,
+#calendar-container th {
+    background-color: #1a302a !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    color: #d4b24a !important;
+    border: 1px solid #d4b24a !important;
+}
+
+#calendar-container a {
+    color: #d4b24a !important;
+    text-decoration: none !important;
+}
+
+
+
+1. L'effet "Clic" (Le bouton s'enfonce quand on appuie dessus)
+C'est super pour donner une sensation de relief.
+CSS
+.btn-calendrier:active, .btn-visite:active {
+    transform: translateY(3px) !important;
+    box-shadow: none !important;
+}
+
+2. Le curseur "Petite Main" (Partout où c'est cliquable)
+Pour être sûr que les visiteuses sachent où cliquer.
+CSS
+.categories a, .footer-categories a, .btn-calendrier, .btn-visite {
+    cursor: pointer !important;
+}
+
+3. Le souligné élégant (Pour tes catégories en bas)
+Un petit trait qui apparaît en douceur.
+CSS
+.categories a:hover, .footer-categories a:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 5px !important;
+    color: #faf599 !important;
+}
+
+4. L'image qui s'éclaire (Pour la photo du club)
+Elle est un peu sombre et devient lumineuse quand on passe dessus.
+CSS
+.club img {
+    filter: brightness(0.8);
+    transition: filter 0.4s ease !important;
+}
+.club img:hover {
+    filter: brightness(1.1) !important;
+}
+
+5. L'ombre douce (Pour le bloc Espace Adhérentes)
+Pour qu'il se détache un peu du fond vert.
+CSS
+.documents {
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ==========================================================
+   LES PETITS TRUCS EN PLUS (EFFETS VISUELS)
+   ========================================================== */
+
+/* 1. LA PETITE MAIN : Apparaît sur tous les liens et boutons */
+a, 
+.btn-calendrier, 
+.btn-visite, 
+select, 
+.categories a {
+    cursor: pointer !important;
+}
+
+/* 2. L'EFFET DE CLIC : Le bouton descend de 3 pixels quand on appuie */
+.btn-calendrier:active, 
+.btn-visite:active {
+    transform: translateY(3px) !important;
+}
+
+/* 3. LA LUMIÈRE : Les photos s'éclairent quand on passe dessus */
+.club img, 
+.banner img {
+    transition: filter 0.4s ease, transform 0.4s ease !important;
+    filter: brightness(0.9); /* Un poil plus sombre au repos */
+}
+
+.club img:hover, 
+.banner img:hover {
+    filter: brightness(1.1) !important; /* S'illumine au survol */
+    transform: scale(1.02) !important;  /* Petit zoom très discret */
+}
+
+/* 4. LE SOULIGNÉ : Pour les catégories en bas de page */
+.categories a:hover, 
+.footer-categories a:hover {
+    text-decoration: underline !important;
+    color: #faf599 !important; /* Devient jaune clair */
+
+/* 2. Remonter les catégories dans toutes les pages */
+.categories, .footer-categories {
+    margin-top: -10px !important; /* Diminue l'espace entre le haut et les catégories */
+}
+
+
+
